@@ -43,3 +43,10 @@ memory. It requests a rounded blur region when the compositor supports
 ext-background-effect-v1. Other compositors get solid interiors. Motion uses
 the shared hover and press durations and follows the reduced-motion setting.
 Run `cargo test --locked -p finn-native` before testing a downstream client.
+
+Clients can opt into text selection offers with `Client::wants_clipboard`.
+Check `Input::can_copy` before exposing Copy and use `Input::copy` from the
+corresponding user action. The Linux backend needs a Wayland seat and data
+device manager. A queued offer does not prove a paste occurred. A client
+may request a logical width using `Input::request_width`. Maximized and
+fullscreen windows retain compositor sizing.
