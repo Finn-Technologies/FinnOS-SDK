@@ -50,3 +50,10 @@ corresponding user action. The Linux backend needs a Wayland seat and data
 device manager. A queued offer does not prove a paste occurred. A client
 may request a logical width using `Input::request_width`. Maximized and
 fullscreen windows retain compositor sizing.
+
+Use `finn_native::preferences::Preference` to change dark mode, reduced
+motion or the RGB accent from a user action. Call `save` off the UI thread.
+It replaces a regular file atomically and preserves unrelated preferences.
+If the directory is locked, the source is unreadable or a concurrent
+change is detected, surface the error to the user. Native buttons use the
+live accent with contrasting text. Resting clients poll once per second.
