@@ -57,3 +57,7 @@ It replaces a regular file atomically and preserves unrelated preferences.
 If the directory is locked, the source is unreadable or a concurrent
 change is detected, surface the error to the user. Native buttons use the
 live accent with contrasting text. Resting clients poll once per second.
+
+Use `Input::shift` to extend text selections. It follows the same modifier
+state as reverse Tab traversal. Focus loss clears both Shift and the
+Control/Super shortcut flag.
